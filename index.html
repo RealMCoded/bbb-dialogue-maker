@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bad Bitch Blasters Dialogue Maker</title>
+    <link rel="icon" type="image/png" href="https://realmcoded.github.io/bbb-dialogue-maker/.github/bbb-dialogue.gif">
+    
+    <meta property="og:title" content="Bad Bitch Blasters Dialogue Maker">
+    <meta property="og:image" content="https://github">
+    <meta name="theme-color" content="#5865F2">
+
+    <!--<script src="presets.js"></script>-->
+
+    <script src="deps/gif/GIFEncoder.js"></script>
+    <script src="deps/gif/NeuQuant.js"></script>
+    <script src="deps/gif/LZWEncoder.js"></script>
+
+    <script src="deps/download.min.js"></script>
+    <script src="deps/rmmzdecrypt.js"></script>
+    <script src="deps/compress-json.js"></script>
+
+    <script>
+        let facedata = []
+        let current = {
+            name: "Jennyfer",
+            file: "data:image/png;base64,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",
+            single: true
+        }
+        let encoder = undefined;
+
+        window.addEventListener("DOMContentLoaded", () => {
+            //causes a crash if the localstorage doesnt exist first. fill it with an empty array
+            if (window.localStorage.getItem("facedata") == null)
+                window.localStorage.setItem("facedata", JSON.stringify(compressJSON.compress([])))
+
+            let data = window.localStorage.getItem("facedata")
+            facedata = compressJSON.decompress(JSON.parse(data))
+
+            build_spritesheet_listing()
+
+            document.getElementById("imgico").src = current.file
+            document.getElementById("pfpindex").disabled = current.single;
+        })
+
+        function build_spritesheet_listing()
+        {
+            const spritelist = document.getElementById("spritelist")
+            spritelist.innerHTML = ""
+            if (facedata.length > 0)
+            {
+                for(const item in facedata)
+                {
+                    const btn = document.createElement("button")
+                    btn.classList.add("spritebtn")
+
+                    const btn_img = document.createElement("img")
+                        btn_img.src = facedata[item].file
+                        if (!facedata[item].single)
+                            btn_img.classList.add("spritesheet")
+                    btn.append(btn_img)
+
+                    const btn_span = document.createElement("span")
+                        btn_span.innerText = facedata[item].name
+                    btn.append(btn_span)
+
+                    btn.addEventListener("click", () => {setSpritesheet(item)})
+                    spritelist.append(btn)
+                }
+            }
+            else
+            {
+                const none = document.createElement("span")
+                none.innerText = "No Spritesheets have been created yet."
+                spritelist.append(none)
+            }
+        }
+
+        function facedata_save()
+        {
+            let data = JSON.stringify(compressJSON.compress(facedata))
+            window.localStorage.setItem("facedata", data)
+        }
+
+        function setSpritesheet(index)
+        {
+            current = facedata[index]
+            document.getElementById("imgico").src = current.file
+            document.getElementById("pfpindex").disabled = current.single;
+            document.getElementById("pfpindex").value = 0
+        }
+
+        function deleteSpritesheet(index)
+        {
+
+        }
+
+        async function uploadFace()
+        {
+            const name = document.getElementById("facename").value
+            const file = await fileUpload()
+            const single = document.getElementById("avatarSolo").checked
+
+            facedata.push({name, file, single})
+            facedata_save()
+
+            build_spritesheet_listing()
+            setSpritesheet(facedata.length-1)
+        }
+
+        async function fileUpload()
+        {
+            const file = document.getElementById("avatar").files[0];
+            let blob = file
+            let data = ""
+
+            if (!file) return;
+
+            //not really a good way to do this but it works.
+            //this is to check if the provided file is an RPGMaker image.
+            if (!file.type)
+            {
+                const restored = restorePngHeader(await file.arrayBuffer())
+                blob = new Blob([restored], { type: "image/png" })
+            }
+
+            data = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+
+            return data;
+
+        }
+        
+        function saveGif()
+        {
+            if (encoder == undefined)
+            {
+                offx = 0
+                offy = 0
+                encoder = new GIFEncoder();
+                encoder.setRepeat(0)
+                encoder.setDelay(100)
+                encoder.start()
+
+                toggleAll(true)
+            }
+        }
+
+        function toggleAll(toggle)
+        {
+            if (toggle == true)
+                document.getElementById("render").removeAttribute("hidden");
+            else
+                document.getElementById("render").setAttribute("hidden", "");
+
+            document.getElementById("faceupload").inert = toggle
+
+            let elements = ["theText", "savepng", "savegif", "pfpindex"]
+
+            for(const e in elements)
+            {
+                if (elements[e] == "pfpindex" && current.single)
+                    return;
+
+                if (toggle == true)
+                    document.getElementById(elements[e]).setAttribute("disabled", "");
+                else
+                    document.getElementById(elements[e]).removeAttribute("disabled");
+            }
+        }
+    </script>
+    <style>
+        @font-face 
+        {
+            font-family: 'mplus';
+            src: url('./assets/mplus-1m-regular.woff') format('woff2');
+        }
+        body 
+        {
+            background-color: black;
+            font-family: 'mplus', sans-serif;
+            color: white;
+
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            text-align: center;
+        }
+        #faceupload
+        {
+            border: 4px solid rgb(15 4 52); 
+            padding: 8px 8px 8px 8px; 
+            max-width: 50%;
+            margin-inline: auto;
+            text-align: center;
+        }
+        .savebtn 
+        {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        .savebtn img{display: block;}
+
+        .spritebtn
+        {
+            border: none;
+            background: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .spritebtn img
+        {
+            display: block;
+            width: 144px;
+            height: 144px;
+        }
+
+        .spritebtn .spritesheet
+        {
+            object-fit: none;
+            object-position: top left;
+        }
+
+        .spritebtn span
+        {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            padding: 4px 8px;
+            color: white;
+            background: rgba(15 4 52 / 0.75);
+        }
+
+        a:link{color: red}
+        a:visited{color: darkred}
+        #footer {font-size: 75%;}
+    </style>
+</head>
+<body>
+    <h1><span style="color: #ff0000">Bad</span> <span style="color: #ff7b00">Bitch</span> <span style="color: #f9ff00">Blasters</span> Dialogue Maker</h1>
+    <hr>
+
+    <canvas id="diag" width="816", height="172">your browser doesnt support canvas whatthefuck</canvas>
+
+    <!--assets-->
+    <div hidden>
+        <img id="imgbg" src="assets/messageparallax.png">
+        <img id="imgico" src="">
+        <img id="imgskull" src="assets/skull.gif">
+    </div>
+
+    <br> 
+
+    <span id="render" style="color: green" hidden>Rendering GIF...<br></span>
+    <textarea id="theText" rows="5" cols="50" placeholder="type bullshit here">type bullshit here
+upload your own face spritesheets as well</textarea>
+
+    <br>
+
+    <label for="iconval">sprite #</label>
+    <input type="range" id="pfpindex" name="iconval" value="1" min="1" max="8"/>
+
+    <br>
+    <div>
+        <button title="Save dialogue as still PNG" class="savebtn" id="savepng" onclick="download(document.getElementById('diag').toDataURL(), 'bbb-dialogue.png')"><img src="/assets/save-png.png"></button>
+        <button title="Save dialogue as animated GIF" class="savebtn" id="savegif" onclick="saveGif()"><img src="/assets/save-gif.gif"></button>
+    </div>
+
+    <div id="faceupload">
+        <span>Spritesheets</span>
+        <details>
+            <summary>Add new spritesheet</summary>
+            <div>
+                <label>name:</label>
+                <input type="text" id="facename">
+                <br>
+
+                <label for="avatar">spritesheet <a href="./assets/template.png" target="_blank">(template)</a></label>
+                <input type="file" id="avatar" name="avatar" accept=".png,.png_,.jpg,.webp,.gif"/>
+                <span><br>accepts .png, <abbr title="RPGMaker encryped sprite, BBB compatible!">.png_</abbr>, .jpg, .webp, and .gif</span>
+                <br>
+                <input type="checkbox" id="avatarSolo" name="avatarSolo"/>
+                <label for="avatarSolo"><abbr title="uses entire image as the icon, streach to fit">this is NOT a spritesheet</abbr></label>
+                <br>
+                <button onclick="uploadFace()">upload</button>
+            </div>
+        </details>
+        <hr>
+        <div id="spritelist">
+
+        </div>
+    </div>
+
+    <hr>
+    <div id="footer">
+        <p>uploaded assets do not leave the browser. everything happens in this window.<br>
+        <br>Bad Bitch Blasters created by <a href="https://twitter.com/MegasXellox" target="_blank">Goiaba Megas Xellox</a>.
+        <br>website created by <a href="https://stuartt.ca/links" target="_blank">stuartwith2ts</a>.
+        <br>source code on <a href="https://github.com/RealMCoded/bbb-dialogue-maker" target="_blank">github</a> - under the MIT license.</p>
+    </div>
+</body>
+<script src="canvas.js"></script>
+</html>

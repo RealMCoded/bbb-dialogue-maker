@@ -8,7 +8,7 @@
 
 Basic (& kinda messy) website to make dialogues/text boxes in the [Bad Bitch Blasters](https://store.steampowered.com/app/3591360/Bad_Bitch_Blasters/) style.
 
-All art assets are from *Bad Bitch Blasters* and belong to [Goiaba Megas Xellox](https://twitter.com/MegasXellox). No game code is used in this project.
+All art assets used in this project are from *Bad Bitch Blasters* and belong to [Goiaba Megas Xellox](https://twitter.com/MegasXellox). No game code is used in this project.
 
 ## Dependancies used
 
