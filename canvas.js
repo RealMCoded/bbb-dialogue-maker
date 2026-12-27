@@ -29,8 +29,8 @@ function render()
     else
     {
         //slow it down to the proper speed if not recording (its ok)
-        offx-=(80/200)
-        offy+=(70/200)
+        offx-=(80/150)
+        offy+=(70/150)
     }
 
     for(let i=0; i < 12; i++)
