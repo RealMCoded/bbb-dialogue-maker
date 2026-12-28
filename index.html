@@ -42,7 +42,17 @@
 
             document.getElementById("imgico").src = current.file
             document.getElementById("pfpindex").disabled = current.single;
+
+            calcStorage()
         })
+
+        function calcStorage()
+        {
+            let data = JSON.stringify(compressJSON.compress(facedata))
+
+            document.getElementById("storage").innerText = `Storage used: ${Math.floor((data.length / 5.243e+6) * 100)}%`
+            document.getElementById("storage").title = `${(data.length/1.049e+6).toFixed(2)}MiB out of 5MiB used`
+        }
 
         function build_spritesheet_listing()
         {
@@ -81,6 +91,7 @@
         {
             let data = JSON.stringify(compressJSON.compress(facedata))
             window.localStorage.setItem("facedata", data)
+            calcStorage()
         }
 
         function setSpritesheet(index)
@@ -91,9 +102,19 @@
             document.getElementById("pfpindex").value = 0
         }
 
-        function deleteSpritesheet(index)
+        function clearSpritesheets()
         {
-
+            if (facedata.length > 0)
+            {
+                if (confirm(`Are you sure you want to delete all ${facedata.length} spritesheets?? they will be gone FOREVER (unless u reimport them)`))
+                {
+                    facedata = []
+                    facedata_save()
+                    location.reload()
+                }
+            }
+            else
+                alert("you dont got any spritesheets stupiddddd")
         }
 
         async function uploadFace()
@@ -136,7 +157,6 @@
             });
 
             return data;
-
         }
         
         function saveGif()
@@ -255,7 +275,7 @@
     <!--assets-->
     <div hidden>
         <img id="imgbg" src="assets/messageparallax.png">
-        <img id="imgico" src="">
+        <img id="imgico">
         <img id="imgskull" src="assets/skull.gif">
     </div>
 
@@ -299,6 +319,9 @@ upload your own face spritesheets as well</textarea>
         <div id="spritelist">
 
         </div>
+        <button onclick="clearSpritesheets()">clear all spritesheets</button>
+        <br>
+        <span id="storage">Storage used: 0%</span>
     </div>
 
     <hr>
