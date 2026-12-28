@@ -102,6 +102,9 @@
             const file = await fileUpload()
             const single = document.getElementById("avatarSolo").checked
 
+            if (name == "" || file == undefined)
+                return alert("empty name or no image provided")
+
             facedata.push({name, file, single})
             facedata_save()
 
