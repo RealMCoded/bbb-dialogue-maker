@@ -13,16 +13,43 @@ const faceindexObj = document.getElementById("pfpindex");
 let offx = 0, offy = 0;
 
 //VisuMZ_1_MessageCore.js
-//has more colors than this (31!) add them sometime
+//i couldnt find the colors in the mv src so i got them from an image online
 const color = [
-    "white",
-    "blue",
-    "red",
-    "green",
-    "cyan", //sky blue
-    "purple",
-    "yellow",
-    "gray"
+    "#FFFFFF",
+    "#1F9FD6",
+    "#FF784B",
+    "#66CB40",
+    "#99CCFF",
+    "#CBBFFF",
+    "#FFFFA0",
+    "#808080",
+
+    "#C0C0C0",
+    "#1F80CC",
+    "#FF380C",
+    "#00A00A",
+    "#3E9ADE",
+    "#A098FF",
+    "#FFCC1F",
+    "#000000",
+
+    "#84AAFF",
+    "#FEFF41",
+    "#FF201F",
+    "#202040",
+    "#E08040",
+    "#F0C041",
+    "#4080C0",
+    "#40C0F0",
+    
+    "#80FF80",
+    "#C0807F",
+    "#8080FF",
+    "#FF80FF",
+    "#00A040",
+    "#00E060",
+    "#A060E0",
+    "#C080FF",
 ]
 
 function render()
