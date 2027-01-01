@@ -2,7 +2,7 @@
 
 ![this dialogue is as hot as i am](/.github/bbb-dialogue.gif)
 
-[try it here!!!](https://stuartt.ca/bbb) ([github mirror, less stable](https://realmcoded.github.io/bbb-dialogue-maker))
+[try it here!!!](https://stuartt.ca/bbb) ([github mirror](https://realmcoded.github.io/bbb-dialogue-maker))
 
 ---
 
