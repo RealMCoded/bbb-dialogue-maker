@@ -285,10 +285,50 @@
     <br> 
 
     <span id="render" style="color: green" hidden>Rendering GIF...<br></span>
-    <textarea id="theText" rows="5" cols="50" placeholder="type bullshit here">type bullshit here
+    <textarea id="theText" rows="5" cols="50" placeholder="type bullshit here">type bullshit here (now with \C[22]colors)
 upload your own face spritesheets as well</textarea>
 
-    <br>
+    <details>
+        <summary>Color code guide (long)</summary>
+        <div>
+            <span>Colors use the same formatting as RPGMaker MZ, and incudes all 32 colors.<br><br></span>
+            <span style="color: #FFFFFF">\C[0] - White (default)<br></span>
+            <span style="color: #1F9FD6">\C[1] - Blue<br></span>
+            <span style="color: #FF784B">\C[2] - Red<br></span>
+            <span style="color: #66CB40">\C[3] - Green<br></span>
+            <span style="color: #99CCFF">\C[4] - Sky Blue<br></span>
+            <span style="color: #CBBFFF">\C[5] - Purple<br></span>
+            <span style="color: #FFFFA0">\C[6] - Yellow<br></span>
+            <span style="color: #808080">\C[7] - Gray<br></span>
+
+            <span style="color: #C0C0C0">\C[8] - Light Gray<br></span>
+            <span style="color: #1F80CC">\C[9] - Dark Blue<br></span>
+            <span style="color: #FF380C">\C[10] - Dark Red<br></span>
+            <span style="color: #00A00A">\C[11] - Dark Green<br></span>
+            <span style="color: #3E9ADE">\C[12] - Dark Sky Blue<br></span>
+            <span style="color: #A098FF">\C[13] - Dark Purple<br></span>
+            <span style="color: #FFCC1F">\C[14] - Solid Yellow<br></span>
+            <span style="color: #FFFFFF">\C[15] - Black<br></span>
+            
+            <span style="color: #84AAFF">\C[16] - System Blue<br></span>
+            <span style="color: #FEFF41">\C[17] - Crisis Yellow<br></span>
+            <span style="color: #FF201F">\C[18] - Dead Red<br></span>
+            <span style="color: #202040">\C[19] - Outline Black<br></span>
+            <span style="color: #E08040">\C[20] - HP Orange 1<br></span>
+            <span style="color: #F0C041">\C[21] - HP Orange 2<br></span>
+            <span style="color: #4080C0">\C[22] - MP Blue 1<br></span>
+            <span style="color: #40C0F0">\C[23] - MP Blue 2<br></span>
+
+            <span style="color: #80FF80">\C[24] - Param Up Green<br></span>
+            <span style="color: #C0807F">\C[25] - Param Down Red<br></span>
+            <span style="color: #8080FF">\C[26] - System Purple<br></span>
+            <span style="color: #FF80FF">\C[27] - System Pink<br></span>
+            <span style="color: #00A040">\C[28] - TP Green 1<br></span>
+            <span style="color: #00E060">\C[29] - TP Green 2<br></span>
+            <span style="color: #A060E0">\C[30] - EXP Purple 1<br></span>
+            <span style="color: #C080FF">\C[31] - EXP Purple 2<br></span>
+        </div>
+    </details>
 
     <label for="iconval">sprite #</label>
     <input type="range" id="pfpindex" name="iconval" value="1" min="1" max="8"/>

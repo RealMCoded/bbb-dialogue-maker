@@ -12,6 +12,46 @@ const text = document.getElementById("theText");
 const faceindexObj = document.getElementById("pfpindex");  
 let offx = 0, offy = 0;
 
+//VisuMZ_1_MessageCore.js
+//i couldnt find the colors in the mv src so i got them from an image online
+const color = [
+    "#FFFFFF",
+    "#1F9FD6",
+    "#FF784B",
+    "#66CB40",
+    "#99CCFF",
+    "#CBBFFF",
+    "#FFFFA0",
+    "#808080",
+
+    "#C0C0C0",
+    "#1F80CC",
+    "#FF380C",
+    "#00A00A",
+    "#3E9ADE",
+    "#A098FF",
+    "#FFCC1F",
+    "#000000",
+
+    "#84AAFF",
+    "#FEFF41",
+    "#FF201F",
+    "#202040",
+    "#E08040",
+    "#F0C041",
+    "#4080C0",
+    "#40C0F0",
+    
+    "#80FF80",
+    "#C0807F",
+    "#8080FF",
+    "#FF80FF",
+    "#00A040",
+    "#00E060",
+    "#A060E0",
+    "#C080FF",
+]
+
 function render()
 {
     ctx.clearRect(0, 0, c.width, c.height);
@@ -68,8 +108,30 @@ function render()
     const lineheight = 36;
     const lines = txt.split('\n');
 
-    for (let i = 0; i < lines.length; i++) 
-        ctx.fillText(lines[i], 168+8, 39 + (i * lineheight));
+    for (const i in lines) 
+    {
+        //split each line into sublines if they include the RPGMaker color format \C[n]
+        let _sub = lines[i].split(/(\\C\[\d+\])/gm)
+        let x = 168+8
+        
+        //there is definitely a cleaner way to implement this, this is how i chose to do it however
+        for (let line of _sub)
+        {
+            let colorIndex = line.match(/\\C\[\d+\]/gm)
+            if (colorIndex != null)
+            {
+                colorIndex = +colorIndex[0].substring(3, colorIndex[0].length-1)
+                ctx.fillStyle = color[colorIndex]
+            }
+            line = line.replace(/\\C\[\d+\]/gm, "")
+
+            ctx.fillText(line, x, 39 + (i * lineheight));
+            x += ctx.measureText(line).width;
+        }
+        ctx.fillStyle = "white"
+
+        //ctx.fillText(lines[i], 168+8, 39 + (i * lineheight));
+    }
 
     requestAnimationFrame(render)
 
